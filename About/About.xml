@@ -2,7 +2,7 @@
 <ModMetaData>
   <name>Mud and Plasteel Floor</name>
   <author>juliusberger00</author>
-  <modVersion>1.1.0</modVersion>
+  <modVersion>1.2.0</modVersion>
   <packageId>juliusberger00.mudandplasteelfloor</packageId>
   <url>https://github.com/jb-rimworld/mud-and-plasteel-floor</url>
   <supportedVersions>
@@ -35,7 +35,7 @@ Anything hostile to you crawls through it at 40% speed by default. Your own colo
 - A toggle makes mud slow everyone, for people who miss the classic "everybody suffers" behaviour.
 
 == PLASTEEL FLOOR ==
-A premium stone tile clad in plasteel. It uses the fine stone tile look in the colour of whichever stone you built it from, with a cool tint on top. Cost per cell: 10 stone blocks of that type + 5 plasteel. Sandstone, granite, limestone, slate and marble are supported, plus vacstone if you own Odyssey. All of them live behind one single Architect button, because nobody needs six.
+A premium stone tile clad in plasteel. Since 1.2 it looks like the vanilla stone tiles in the colour of whichever stone you built it from: calm slabs with a thin plasteel inlay (RimWorld 1.7; 1.6 keeps the old look). Cost per cell: 10 stone blocks of that type + 5 plasteel. Sandstone, granite, limestone, slate and marble are supported, plus vacstone if you own Odyssey. All of them live behind one single Architect button, because nobody needs six.
 
 Needs Stonecutting research and construction skill 6, and takes a while to lay (4000 work). Out of the box it gives you:
 - 150% movement speed (that is +50%, slider) for EVERYONE who walks on it, including the raiders. Mind where you lay it.

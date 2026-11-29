@@ -5,9 +5,9 @@ Source: https://github.com/jb-rimworld/mud-and-plasteel-floor (MIT, see `LICENSE
 A small RimWorld mod with two floors (`juliusberger00.mudandplasteelfloor`).
 
 - **Mud**: builds on any walkable terrain for 1 hay per cell. Hostile pawns cross it at 40 % speed by default; your own colonists are not slowed. The enemy speed is a slider (1 % to 500 %), and a toggle makes mud slow everyone.
-- **Plasteel floor**: a fine stone tile clad in plasteel (10 stone blocks + 5 plasteel per cell, Stonecutting, construction 6). 150 % movement speed, Cleanliness 1.2 and Beauty 5 by default, each with a slider. Counts as a fine floor for Royalty room requirements. One Architect button for all stone types.
+- **Plasteel floor**: a calm stone tile in the vanilla stone colours with a thin plasteel inlay (since 1.2, 1.7 only) (10 stone blocks + 5 plasteel per cell, Stonecutting, construction 6). 150 % movement speed, Cleanliness 1.2 and Beauty 5 by default, each with a slider. Counts as a fine floor for Royalty room requirements. One Architect button for all stone types.
 
-Built and tested on RimWorld 1.7. The 1.6 build is the last 1.0 version, best effort and untested since.
+Built and tested on RimWorld 1.7. The 1.6 build is the last 1.0 version (including its old textures), best effort and untested since.
 
 Requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077). No other dependency.
 
