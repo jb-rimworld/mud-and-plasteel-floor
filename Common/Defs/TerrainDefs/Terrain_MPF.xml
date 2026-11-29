@@ -9,6 +9,7 @@
     <label>mud</label>
     <description>Packed mud, laid down as a floor. Your colonists cross it at full speed. Anything hostile bogs down in it. Enemies do not route around it, because the pathfinder was never told. How much it slows them is set in the mod options.</description>
     <texturePath>Terrain/MPF/Mud</texturePath>
+    <color>(94,74,60)</color>
     <uiIconPath>UI/MPF/Mud_Icon</uiIconPath>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>330</renderPrecedence>
@@ -34,7 +35,7 @@
 
   <!-- ======================= PLASTEEL FLOOR ======================= -->
   <!-- Fine stone tiles clad in plasteel. One def per stone (terrain is not stuffable), grouped under one
-       dropdown. Own drawn texture per stone (slabs with plasteel seams and inlay); no tint.
+       dropdown. Own grayscale texture per stone (slabs with a thin plasteel inlay), the stone's hue in <color> like vanilla stone tiles.
        FineFloor tag -> counts for Royalty noble-room requirements. Speed boost applied by the C# patch. -->
   <TerrainDef Abstract="True" Name="MPF_PlasteelFloorBase" ParentName="FloorBase">
     <description>Stone tiles with a plasteel inlay. Everyone walks faster on it, which matters mostly to people being chased. Counts as a fine floor for royal rooms. The speed bonus is set in the mod options.</description>
@@ -66,6 +67,7 @@
     <defName>MPF_PlasteelFloorSandstone</defName>
     <label>plasteel sandstone floor</label>
     <texturePath>Terrain/MPF/PlasteelSandstone</texturePath>
+    <color>(126,104,94)</color>
     <uiIconPath>UI/MPF/PlasteelSandstone_Icon</uiIconPath>
     <costList>
       <BlocksSandstone>10</BlocksSandstone>
@@ -77,6 +79,7 @@
     <defName>MPF_PlasteelFloorGranite</defName>
     <label>plasteel granite floor</label>
     <texturePath>Terrain/MPF/PlasteelGranite</texturePath>
+    <color>(105,95,97)</color>
     <uiIconPath>UI/MPF/PlasteelGranite_Icon</uiIconPath>
     <costList>
       <BlocksGranite>10</BlocksGranite>
@@ -88,6 +91,7 @@
     <defName>MPF_PlasteelFloorLimestone</defName>
     <label>plasteel limestone floor</label>
     <texturePath>Terrain/MPF/PlasteelLimestone</texturePath>
+    <color>(158,153,135)</color>
     <uiIconPath>UI/MPF/PlasteelLimestone_Icon</uiIconPath>
     <costList>
       <BlocksLimestone>10</BlocksLimestone>
@@ -99,6 +103,7 @@
     <defName>MPF_PlasteelFloorSlate</defName>
     <label>plasteel slate floor</label>
     <texturePath>Terrain/MPF/PlasteelSlate</texturePath>
+    <color>(100,101,104)</color>
     <uiIconPath>UI/MPF/PlasteelSlate_Icon</uiIconPath>
     <costList>
       <BlocksSlate>10</BlocksSlate>
@@ -110,6 +115,7 @@
     <defName>MPF_PlasteelFloorMarble</defName>
     <label>plasteel marble floor</label>
     <texturePath>Terrain/MPF/PlasteelMarble</texturePath>
+    <color>(132,135,132)</color>
     <uiIconPath>UI/MPF/PlasteelMarble_Icon</uiIconPath>
     <costList>
       <BlocksMarble>10</BlocksMarble>
@@ -121,6 +127,7 @@
     <defName>MPF_PlasteelFloorVacstone</defName>
     <label>plasteel vacstone floor</label>
     <texturePath>Terrain/MPF/PlasteelVacstone</texturePath>
+    <color>(115,106,98)</color>
     <uiIconPath>UI/MPF/PlasteelVacstone_Icon</uiIconPath>
     <costList>
       <BlocksVacstone>10</BlocksVacstone>
