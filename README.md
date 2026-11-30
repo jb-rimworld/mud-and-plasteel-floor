@@ -30,3 +30,11 @@ dotnet build -c Release Source/MudAndPlasteelFloor/MudAndPlasteelFloor.csproj
 ## Licence
 
 MIT, see `LICENSE`.
+
+<!-- github-only:start · shown on GitHub only; the release tools strip this block from the Workshop package -->
+## Support
+
+[![Like the mods? Feed the modder.](https://mods.jberger.de/kofi.png)](https://ko-fi.com/jbmods)
+
+The mods are free and stay free. The tip jar is optional: [ko-fi.com/jbmods](https://ko-fi.com/jbmods). Missing a feature or a whole mod? [Commissions are open](https://ko-fi.com/jbmods/commissions), and whatever gets built is released for everyone.
+<!-- github-only:end -->
