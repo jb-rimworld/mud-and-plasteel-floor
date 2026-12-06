@@ -37,7 +37,7 @@ Anything hostile to you crawls through it at 40% speed by default. Your own colo
 == PLASTEEL FLOOR ==
 A premium stone tile clad in plasteel. Since 1.2 it looks like the vanilla stone tiles in the colour of whichever stone you built it from: calm slabs with a thin plasteel inlay (RimWorld 1.7; 1.6 keeps the old look). Cost per cell: 10 stone blocks of that type + 5 plasteel. Sandstone, granite, limestone, slate and marble are supported, plus vacstone if you own Odyssey. All of them live behind one single Architect button, because nobody needs six.
 
-Needs Stonecutting research and construction skill 6, and takes a while to lay (4000 work). Out of the box it gives you:
+Needs construction skill 6, no research by default (setting "Require research" brings Stonecutting back), and takes a while to lay (4000 work). Out of the box it gives you:
 - 150% movement speed (that is +50%, slider) for EVERYONE who walks on it, including the raiders. Mind where you lay it.
 - Cleanliness 1.2 (slider), better than sterile tile at 0.6, and it is also quicker to clean.
 - Beauty 5 (slider), better than a plain fine floor at 3.
@@ -48,7 +48,7 @@ Needs Stonecutting research and construction skill 6, and takes a while to lay (
 - Mud: enemy speed, "slow everyone" toggle.
 - Plasteel floor: speed (1% to 500%), Beauty (-10 to 20), Cleanliness (-2 to 3).
 - Everything applies instantly, room readouts included. Beauty moves in whole steps because vanilla rounds it. No restart.
-- Build costs, research and work amounts are not in the settings. I have limits.
+- Build costs and work amounts are not in the settings. I have limits.
 
 == COMPATIBILITY ==
 - Built and tested on RimWorld 1.7. The 1.6 build is best effort and untested.
