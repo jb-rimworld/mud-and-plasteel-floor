@@ -2,7 +2,7 @@
 
 ## 1.3.0 (2026-12-06)
 - No research needed by default: the plasteel floors can be built right away in a colony of industrial tech level, without Stonecutting. Only if you switch on "Require research" in the mod settings do the floors need their vanilla project again. Independent of difficulty.
-- A tribal start still needs to research up first; once Stonecutting is done (or any industrial project), the floors open.
+- A tribal start still needs to research up first: once the colony finishes any medieval project (Stonecutting, Smithing, ...) or an industrial one, the floors open.
 - Existing saves get the new default (research not needed). Switch the setting on to get the old behaviour.
 - RimWorld 1.7 only: the 1.6 build is the frozen 1.0 state and keeps its old research.
 
