@@ -9,6 +9,8 @@
   <MPF_PlasteelSpeed>Movement speed on plasteel floor: {0}%   (100% = normal, 150% = +50%)</MPF_PlasteelSpeed>
   <MPF_Beauty>Beauty: {0}   (fine floor = 3)</MPF_Beauty>
   <MPF_Cleanliness>Cleanliness: {0}   (sterile tile = 0.6)</MPF_Cleanliness>
+  <MPF_ResearchRequired>Require research for plasteel floors</MPF_ResearchRequired>
+  <MPF_ResearchRequiredTip>Off by default: the plasteel floors need no research as long as they fit your colony's tech level, so an industrial colony can build them from the start. Content above your level (a tribe) still needs the real project, Stonecutting, until you research up. On: Stonecutting is needed, exactly as in vanilla. Applies at once.</MPF_ResearchRequiredTip>
   <MPF_Reset>Reset to defaults</MPF_Reset>
   <MPF_LiveNote>All changes apply instantly, including the beauty and cleanliness readouts of rooms. Vanilla shows Beauty as a whole number, so that slider moves in whole steps.</MPF_LiveNote>
 </LanguageData>

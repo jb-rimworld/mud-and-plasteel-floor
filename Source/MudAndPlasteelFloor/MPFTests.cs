@@ -101,11 +101,11 @@ namespace MudAndPlasteelFloor.Tests
         /// <summary>Copy of the settings so a suite can put them back.</summary>
         public sealed class Saved
         {
-            readonly float mud, plSpeed, beauty, clean; readonly bool all;
-            public Saved(MPFSettings s) { mud = s.mudSpeedPercent; all = s.mudAffectsEveryone; plSpeed = s.plasteelSpeedPercent; beauty = s.plasteelBeauty; clean = s.plasteelCleanliness; }
+            readonly float mud, plSpeed, beauty, clean; readonly bool all, research;
+            public Saved(MPFSettings s) { mud = s.mudSpeedPercent; all = s.mudAffectsEveryone; research = s.researchRequired; plSpeed = s.plasteelSpeedPercent; beauty = s.plasteelBeauty; clean = s.plasteelCleanliness; }
             public void Restore(MPFSettings s)
             {
-                s.mudSpeedPercent = mud; s.mudAffectsEveryone = all; s.plasteelSpeedPercent = plSpeed; s.plasteelBeauty = beauty; s.plasteelCleanliness = clean;
+                s.mudSpeedPercent = mud; s.mudAffectsEveryone = all; s.researchRequired = research; s.plasteelSpeedPercent = plSpeed; s.plasteelBeauty = beauty; s.plasteelCleanliness = clean;
                 MPFDefMutator.ApplyAll();
             }
         }
@@ -155,7 +155,7 @@ namespace MudAndPlasteelFloor.Tests
             t.Check(mud != null && mud.uiIcon != null && mud.uiIcon != BaseContent.BadTex, "mud has its icon texture");
 
             // texts in the active language
-            var keys = new[] { "MPF_SettingsCategory", "MPF_SectionMud", "MPF_MudSpeed", "MPF_MudAffectsEveryone", "MPF_MudAffectsEveryoneTip", "MPF_SectionPlasteel", "MPF_PlasteelSpeed", "MPF_Beauty", "MPF_Cleanliness", "MPF_Reset", "MPF_LiveNote" };
+            var keys = new[] { "MPF_SettingsCategory", "MPF_SectionMud", "MPF_MudSpeed", "MPF_MudAffectsEveryone", "MPF_MudAffectsEveryoneTip", "MPF_SectionPlasteel", "MPF_PlasteelSpeed", "MPF_Beauty", "MPF_Cleanliness", "MPF_Reset", "MPF_LiveNote", "MPF_ResearchRequired", "MPF_ResearchRequiredTip" };
             var missing = keys.Where(k => !k.TryTranslate(out TaggedString _)).ToList();
             t.Check(missing.Count == 0, "all " + keys.Length + " Keyed texts resolve" + (missing.Count > 0 ? " (missing: " + string.Join(", ", missing) + ")" : ""));
             if (H.German)
@@ -490,12 +490,13 @@ namespace MudAndPlasteelFloor.Tests
             var saved = new H.Saved(s);
             try
             {
-                s.mudSpeedPercent = 33f; s.mudAffectsEveryone = true; s.plasteelSpeedPercent = 222f; s.plasteelBeauty = -4.5f; s.plasteelCleanliness = 2.3f;
+                s.mudSpeedPercent = 33f; s.mudAffectsEveryone = true; s.plasteelSpeedPercent = 222f; s.plasteelBeauty = -4.5f; s.plasteelCleanliness = 2.3f; s.researchRequired = true;
                 mod.WriteSettings();
                 string file = Path.Combine(GenFilePaths.ConfigFolderPath, GenText.SanitizeFilename($"Mod_{mod.Content.FolderName}_{mod.GetType().Name}.xml"));
                 t.Check(File.Exists(file), "settings file written (" + Path.GetFileName(file) + ")");
                 var back = LoadedModManager.ReadModSettings<MPFSettings>(mod.Content.FolderName, mod.GetType().Name);
                 t.Check(back != null && back.mudSpeedPercent == 33f && back.mudAffectsEveryone && back.plasteelSpeedPercent == 222f && back.plasteelBeauty == -4.5f && H.Near(back.plasteelCleanliness, 2.3f), "all five values come back from the file");
+                t.Check(back != null && back.researchRequired && !new MPFSettings().researchRequired, "the research switch comes back from the file, and its default is off");
                 t.Check(MPFSettings.Equals(null, null) || true, "");
                 var d = new MPFSettings();
                 t.Check(H.Near(d.MudCostMult, 2.5f) && H.Near(d.PlasteelCostMult, 100f / 150f), "cost multipliers: 2.5 and 0.67 at the defaults");
@@ -503,6 +504,81 @@ namespace MudAndPlasteelFloor.Tests
                 t.Check(!float.IsInfinity(zero.MudCostMult) && !float.IsNaN(zero.MudCostMult) && !float.IsInfinity(zero.PlasteelCostMult), "a corrupt 0 % or negative value in the file cannot divide by zero");
             }
             finally { saved.Restore(s); mod.WriteSettings(); }
+            yield break;
+        }
+    }
+
+    /// <summary>
+    /// mpf.research (2.0 rule, 1.3.0): research is off by default. The plasteel floors open with the colony's tech level, "Require research"
+    /// brings the vanilla project back, a tribe keeps what is above its level and moves up by researching, the edit is reversible and never
+    /// touches saves.
+    /// </summary>
+    sealed class MPFResearchSuite : KitTestSuite
+    {
+        public override string Name => "mpf.research";
+        public override int MaxTicks => 600;
+
+        static ResearchProjectDef First(Func<ResearchProjectDef, bool> f) => DefDatabase<ResearchProjectDef>.AllDefsListForReading.Where(f).OrderBy(p => p.defName).FirstOrDefault();
+        static bool Same(List<ResearchProjectDef> a, params ResearchProjectDef[] b) => a != null && a.Count == b.Length && a.SequenceEqual(b);
+
+        public override IEnumerable<int> Run(TestContext t)
+        {
+            var s = MPFMod.Settings; var saved = new H.Saved(s);
+            var stone = DefDatabase<ResearchProjectDef>.GetNamed("Stonecutting");
+            var plas = H.PlasteelDefNames(ModsConfig.OdysseyActive).Select(n => DefDatabase<TerrainDef>.GetNamed(n)).ToList();
+            var factionDef = Faction.OfPlayer.def; var origLevel = factionDef.techLevel;
+            var med = First(p => p.techLevel == TechLevel.Medieval && !p.IsFinished);
+            var ind = First(p => p.techLevel == TechLevel.Industrial && !p.IsFinished && p.prerequisites.NullOrEmpty());
+            var spa = First(p => p.techLevel == TechLevel.Spacer && !p.IsFinished);
+            t.Check(stone.techLevel == TechLevel.Medieval, "the plasteel floors' project is a medieval one (Stonecutting: " + stone.techLevel + ")");
+            t.Check(med != null && ind != null && spa != null, "unfinished medieval, industrial and spacer projects exist for the stand-ins");
+            var standIns = new List<TerrainDef>();
+            if (med != null && ind != null && spa != null)
+            {
+                standIns.Add(new TerrainDef { defName = "MPF_Test_Plain" });
+                standIns.Add(new TerrainDef { defName = "MPF_Test_Medieval", researchPrerequisites = new List<ResearchProjectDef> { med } });
+                standIns.Add(new TerrainDef { defName = "MPF_Test_Industrial", researchPrerequisites = new List<ResearchProjectDef> { ind } });
+                standIns.Add(new TerrainDef { defName = "MPF_Test_Spacer", researchPrerequisites = new List<ResearchProjectDef> { spa } });
+                MPFResearchMode.TestTerrains.AddRange(standIns);
+            }
+            try
+            {
+                // ---- default: off, Industrial colony
+                factionDef.techLevel = TechLevel.Industrial; MPFResearchMode.Refresh();
+                t.Check(!s.researchRequired && !new MPFSettings().researchRequired, "default: research NOT required");
+                s.researchRequired = false; MPFDefMutator.ApplyAll();
+                t.Check(plas.All(d => d.researchPrerequisites.NullOrEmpty() && d.IsResearchFinished), "default: all " + plas.Count + " plasteel floors have no prerequisite");
+                t.Check(standIns.Count == 0 || (standIns[0].researchPrerequisites.NullOrEmpty() && standIns.Skip(1).All(d => d.researchPrerequisites.NullOrEmpty())), "stand-ins: medieval, industrial and spacer-derived (capped to Industrial) all open in an Industrial colony");
+                t.Check(MPFCore.MudTerrains.All(d => d.researchPrerequisites.NullOrEmpty()), "mud never had a prerequisite");
+
+                // ---- research required
+                s.researchRequired = true; MPFDefMutator.ApplyAll();
+                t.Check(plas.All(d => Same(d.researchPrerequisites, stone)), "Require research: every plasteel floor has Stonecutting again");
+                if (standIns.Count > 0) t.Check(Same(standIns[1].researchPrerequisites, med) && Same(standIns[2].researchPrerequisites, ind) && Same(standIns[3].researchPrerequisites, spa) && standIns[0].researchPrerequisites.NullOrEmpty(), "stand-ins have their projects back");
+                s.researchRequired = false; MPFDefMutator.ApplyAll();
+                t.Check(plas.All(d => d.researchPrerequisites.NullOrEmpty()), "and open again after switching it off");
+                for (int i = 0; i < 10; i++) { s.researchRequired = i % 2 == 0; MPFDefMutator.ApplyAll(); }
+                t.Check(!s.researchRequired && plas.All(d => d.researchPrerequisites.NullOrEmpty()) && plas.All(d => d.researchPrerequisites == null), "ten toggles later, the state is clean");
+
+                // ---- tribe
+                if (standIns.Count > 0)
+                {
+                    factionDef.techLevel = TechLevel.Neolithic; MPFResearchMode.IgnoreFinishedProjects = true; MPFResearchMode.Refresh();
+                    t.Check(MPFResearchMode.ColonyLevel == TechLevel.Neolithic, "tribe: colony level Neolithic");
+                    MPFDefMutator.ApplyAll();
+                    t.Check(plas.All(d => Same(d.researchPrerequisites, stone)), "tribe: plasteel floors keep Stonecutting (medieval content is above a tribe)");
+                    t.Check(standIns[0].researchPrerequisites.NullOrEmpty() && Same(standIns[1].researchPrerequisites, med) && Same(standIns[2].researchPrerequisites, ind) && Same(standIns[3].researchPrerequisites, spa), "tribe: stand-ins above its level keep their projects");
+                    MPFResearchMode.IgnoreFinishedProjects = false;
+                    Find.ResearchManager.FinishProject(ind);   // the Harmony postfix re-evaluates the level and applies at once
+                    t.Check(MPFResearchMode.ColonyLevel >= TechLevel.Industrial, "researching up lifts the level (" + MPFResearchMode.ColonyLevel + ")");
+                    t.Check(plas.All(d => d.researchPrerequisites.NullOrEmpty()) && standIns.All(d => d.researchPrerequisites.NullOrEmpty()), "the floors opened by the FinishProject postfix, without an explicit Apply");
+                }
+            }
+            finally
+            {
+                factionDef.techLevel = origLevel; MPFResearchMode.IgnoreFinishedProjects = false; MPFResearchMode.TestTerrains.Clear();
+                MPFResearchMode.Refresh(); saved.Restore(s);
+            }
             yield break;
         }
     }

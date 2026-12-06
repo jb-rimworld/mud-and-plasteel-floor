@@ -9,6 +9,8 @@
   <MPF_PlasteelSpeed>Bewegungstempo auf Plastahlboden: {0} %   (100 % = normal, 150 % = +50 %)</MPF_PlasteelSpeed>
   <MPF_Beauty>Schönheit: {0}   (feiner Boden = 3)</MPF_Beauty>
   <MPF_Cleanliness>Sauberkeit: {0}   (Sterilfliese = 0,6)</MPF_Cleanliness>
+  <MPF_ResearchRequired>Forschung für Plastahlböden verlangen</MPF_ResearchRequired>
+  <MPF_ResearchRequiredTip>Standardmäßig aus: Die Plastahlböden brauchen keine Forschung, solange sie zur Technologiestufe deiner Kolonie passen; eine Industriekolonie kann sie also von Anfang an bauen. Was über deiner Stufe liegt (ein Stamm), braucht weiter das echte Projekt, Steinbearbeitung, bis ihr aufsteigt. An: Steinbearbeitung ist nötig, genau wie in Vanilla. Wirkt sofort.</MPF_ResearchRequiredTip>
   <MPF_Reset>Auf Standard zurücksetzen</MPF_Reset>
   <MPF_LiveNote>Alle Änderungen wirken sofort, auch in der Schönheits- und Sauberkeitsanzeige der Räume. Schönheit zeigt das Spiel als ganze Zahl, deshalb läuft dieser Regler in ganzen Schritten.</MPF_LiveNote>
 </LanguageData>

@@ -6,9 +6,11 @@ namespace MudAndPlasteelFloor
     public class MPFMod : Mod
     {
         public static MPFSettings Settings;
+        public static ModContentPack Pack;
 
         public MPFMod(ModContentPack content) : base(content)
         {
+            Pack = content;
             Settings = GetSettings<MPFSettings>();
         }
 
@@ -39,6 +41,8 @@ namespace MudAndPlasteelFloor
         public float plasteelSpeedPercent = 150f;
         public float plasteelBeauty = 5f;
         public float plasteelCleanliness = 1.2f;
+        // Off by default: the floors need no research as long as they fit the colony's tech level. On: the vanilla project (Stonecutting) is needed.
+        public bool researchRequired = false;
 
         // Effective move-cost multipliers (cost = time = 100/speed). Read live by the patch.
         public float MudCostMult => 100f / Mathf.Max(1f, mudSpeedPercent);
@@ -80,6 +84,8 @@ namespace MudAndPlasteelFloor
             l.Gap(4f);
             l.Label("MPF_Cleanliness".Translate(plasteelCleanliness.ToString("0.0")));
             plasteelCleanliness = Widgets.HorizontalSlider(SliderRect(l), plasteelCleanliness, -2f, 3f, false, null, "-2", "3", 0.1f);
+            l.Gap(4f);
+            l.CheckboxLabeled("MPF_ResearchRequired".Translate(), ref researchRequired, "MPF_ResearchRequiredTip".Translate());
 
             l.Gap(10f);
             if (l.ButtonText("MPF_Reset".Translate()))
@@ -89,19 +95,21 @@ namespace MudAndPlasteelFloor
                 plasteelSpeedPercent = 150f;
                 plasteelBeauty = 5f;
                 plasteelCleanliness = 1.2f;
+                researchRequired = false;
             }
             l.Label("MPF_LiveNote".Translate());
 
             l.End();
 
             // Beauty / Cleanliness live: push into the defs whenever a slider moved (cheap: a handful of defs).
-            if (plasteelBeauty != lastAppliedBeauty || plasteelCleanliness != lastAppliedCleanliness)
+            if (plasteelBeauty != lastAppliedBeauty || plasteelCleanliness != lastAppliedCleanliness || researchRequired != lastAppliedResearch)
                 MPFDefMutator.ApplyAll();
         }
 
         // Last values written into the defs (to apply only on change while the window is open).
         public float lastAppliedBeauty = float.NaN;
         public float lastAppliedCleanliness = float.NaN;
+        public bool lastAppliedResearch = false;
 
         public override void ExposeData()
         {
@@ -111,6 +119,7 @@ namespace MudAndPlasteelFloor
             Scribe_Values.Look(ref plasteelSpeedPercent, "plasteelSpeedPercent", 150f);
             Scribe_Values.Look(ref plasteelBeauty, "plasteelBeauty", 5f);
             Scribe_Values.Look(ref plasteelCleanliness, "plasteelCleanliness", 1.2f);
+            Scribe_Values.Look(ref researchRequired, "researchRequired", false);
         }
     }
 }

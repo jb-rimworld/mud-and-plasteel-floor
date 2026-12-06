@@ -20,6 +20,8 @@ namespace MudAndPlasteelFloor
             }
             s.lastAppliedBeauty = s.plasteelBeauty;
             s.lastAppliedCleanliness = s.plasteelCleanliness;
+            MPFResearchMode.ApplyAll();
+            s.lastAppliedResearch = s.researchRequired;
             // Rooms cache their beauty and cleanliness scores; without a nudge the room readout would lag behind the slider.
             if (changed) MarkRoomsDirty();
         }
