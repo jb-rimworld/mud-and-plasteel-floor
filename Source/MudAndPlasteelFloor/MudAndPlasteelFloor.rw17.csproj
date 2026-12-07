@@ -33,6 +33,6 @@
 
     <!-- Test builds only (tools/jbmod passes -p:JBTests=true): adds JB_TESTS and the references to JB Framework's test harness.
          The release build never defines JB_TESTS and never references the framework (tools/release.py scans the DLL). -->
-    <Import Project="$(MSBuildProjectDirectory)/../../../JBFramework/build/JBTests.props" />
+    <Import Project="$(MSBuildProjectDirectory)/../../../JBFramework/build/JBTests.props" Condition="Exists('$(MSBuildProjectDirectory)/../../../JBFramework/build/JBTests.props')" />
     <ItemGroup><Compile Remove="obj17/**" /><Compile Remove="obj/**" /></ItemGroup>
 </Project>
